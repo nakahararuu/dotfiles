@@ -1,0 +1,3 @@
+# mise の非推奨設定 node.default_packages_file を廃止したため、旧ファイルを削除する
+.config/fish/conf.d/mise.fish
+.config/mise/default-npm-packages

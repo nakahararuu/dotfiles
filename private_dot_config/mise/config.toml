@@ -6,6 +6,7 @@ node = "latest"
 python = "latest"
 java = "latest"
 go = "latest"
+"npm:trash-cli" = "latest"
 
 [tasks.mcp-gateway]
 description = "Docker MCP Gateway をリモートMCPサーバとして起動する"
