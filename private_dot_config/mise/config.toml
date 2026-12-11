@@ -2,7 +2,7 @@
 idiomatic_version_file_enable_tools = ["node", "python", "java"]
 
 [tools]
-node = "latest"
+node = ["latest", "26"]
 python = "latest"
 java = "latest"
 go = "latest"
