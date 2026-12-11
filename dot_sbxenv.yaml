@@ -4,8 +4,10 @@
 # Spec: https://docs.docker.com/ai/sandboxes/configuration/environment-files/
 #
 # Prerequisites (host, once):
-# - sbx v0.49.1+ (git-ssh-sign's ssh-agent@1 capability needs v0.48.0, and
-#   v0.49.1 keeps kit-granted SSH-agent access working across a daemon restart)
+# - sbx v0.51.0+ (the built-in `claude` agent resolves to a v3 workload and
+#   takes v3 mixins from v0.51.0; git-ssh-sign's ssh-agent@1 capability needs
+#   v0.48.0, and v0.49.1 keeps kit-granted SSH-agent access working across a
+#   daemon restart)
 # - allow the ghcr.io kit source (this replaces the whole allowlist):
 #     sbx settings set kit.allowedSources '["docker.io/","ghcr.io/nakahararuu/"]'
 # - git-ssh-sign: SSH agent forwarding on (`sbx settings get
@@ -16,8 +18,8 @@
 #   approval on every run unless `sbx settings set env.rememberHostCommands true`.
 #
 # Notes:
-# - The sandbox is named sbx-kit-claude-<directory> (user defaults can't set
-#   `name`); pass --name to override.
+# - The sandbox is named claude-<directory> (user defaults can't set `name`);
+#   pass --name to override.
 # - Clone mode needs the project directory to be a Git repository (and not a
 #   linked worktree). Use `sbx env create --clone=false` elsewhere.
 # - Kit changes (e.g. a newer image) only apply to newly created sandboxes:
@@ -27,9 +29,11 @@
 # - Passing a path (`sbx env create <path>`) skips this file.
 schemaVersion: "1"
 
-# v3 kits only compose onto a v3 workload; the built-in `claude` agent name
-# selects v2 kits. `agent` is the last path component of the workload image.
-agent: sbx-kit-claude
+# v3 kits only compose onto a v3 workload. `agent` is the last path component
+# of the workload image: `claude` selects docker.io/sbx/claude, pinned to the
+# version listed under `kits` below (without it, the built-in name would
+# resolve to docker.io/sbx/claude:latest).
+agent: claude
 
 # User defaults may only point the workspace at the project directory (or a
 # subdirectory). `clone: true` matches the wiki's `sbx create --clone`.
@@ -73,18 +77,19 @@ kits:
   # Every kit is pinned to a release tag (not `latest`) so a sandbox is
   # reproducible; bump a tag to update that kit (then recreate the sandbox).
 
-  # The Claude Code workload.
-  - docker.io/docker/sbx-kit-claude:2.1.314
+  # The Claude Code workload (Docker's published v3 workload, which replaced
+  # docker.io/docker/sbx-kit-claude).
+  - docker.io/sbx/claude:2.1.341
 
   # docker/sbx-kits-contrib kits, as the prebuilt v3 images it publishes
   # (no need to build them from source).
   - docker.io/sbx/claude-sbx-statusline:1.0.0
   # Commits fail outright when the forwarded agent has no key, so this relies
   # on the `initialize` lifecycle command above.
-  - docker.io/sbx/git-ssh-sign:1.0.3
-  - docker.io/sbx/mise:2026.11.9-0
+  - docker.io/sbx/git-ssh-sign:1.0.4
+  - docker.io/sbx/mise:2026.12.6-0
   - docker.io/sbx/neovim:0.12.5
-  - docker.io/sbx/playwright:1.65.1-0
+  - docker.io/sbx/playwright:1.65.2-0
 
   # nakahararuu/sbx-kits kits, as the prebuilt v3 images its CI publishes from
   # main. Git references would make sbx build them on the host, which needs a
