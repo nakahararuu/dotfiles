@@ -91,10 +91,12 @@ kits:
   - docker.io/sbx/neovim:0.12.5
   - docker.io/sbx/playwright:1.65.2-0
   # Runs linux/amd64 images under the sandbox's Docker via QEMU (binfmt_misc +
-  # tonistiigi/binfmt). It declares requires: ["deb/docker-ce"], and whether the
-  # claude workload satisfies that is unverified. In a new sandbox, check that
+  # tonistiigi/binfmt). Its requires: ["deb/docker-ce"] is met by the claude
+  # workload's descriptor (provides deb/docker-ce). The workload has no `mount`;
+  # the kit only warns about that and still registers the emulators. In a new
+  # sandbox, check that
   #   docker run --rm --platform linux/amd64 alpine uname -m
-  # prints x86_64.
+  # prints x86_64 (if not, see /var/log/sbx-kit-startup.log).
   - docker.io/sbx/qemu:1.0.1
 
   # nakahararuu/sbx-kits kits, as the prebuilt v3 images its CI publishes from
