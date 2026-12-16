@@ -79,7 +79,7 @@ kits:
 
   # The Claude Code workload (Docker's published v3 workload, which replaced
   # docker.io/docker/sbx-kit-claude).
-  - docker.io/sbx/claude:2.1.341
+  - docker.io/sbx/claude:2.1.348
 
   # docker/sbx-kits-contrib kits, as the prebuilt v3 images it publishes
   # (no need to build them from source).
